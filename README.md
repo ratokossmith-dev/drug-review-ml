@@ -17,10 +17,10 @@ This project uses machine learning to classify patient conditions (Depression, H
 - usefulCount: Number of helpful votes
 
 ## Project Structure
-- data/ — Raw and processed CSV files
-- notebooks/ — Jupyter notebooks for each task
-- models/ — Saved trained ML models
-- dashboard/ — Streamlit prediction dashboard
+- data/ ï¿½ Raw and processed CSV files
+- notebooks/ ï¿½ Jupyter notebooks for each task
+- models/ ï¿½ Saved trained ML models
+- dashboard/ ï¿½ Streamlit prediction dashboard
 
 ## How to Run
 ### Install dependencies
@@ -34,8 +34,8 @@ cd dashboard
 streamlit run app.py
 
 ## Team Members
-- Member 1
-- Member 2
-- Member 3
-- Member 4
-- Member 5
+- Ts'oloane Ratoko 901017224
+- Rethabile Khosi 901017475
+- Leseo Mphutlane 901017216
+- Nteboheleng Mphapang 901017153
+- Noabisoa Maremane 901017201

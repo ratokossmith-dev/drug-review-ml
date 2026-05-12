@@ -5,15 +5,14 @@ import pickle
 import re
 from nltk.corpus import stopwords
 
-# ── Page Configuration ────────────────────────────────────────
+#  Page Configuration 
 st.set_page_config(
     page_title="Drug Recommendation System",
-    page_icon="💊",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
-# ── Custom CSS ────────────────────────────────────────────────
+# CSS 
 st.markdown("""
     <style>
     .stApp { font-family: 'Segoe UI', sans-serif; }
@@ -71,7 +70,7 @@ st.markdown("""
     </style>
 """, unsafe_allow_html=True)
 
-# ── Load Models and Data ──────────────────────────────────────
+#  Load Models and Data
 @st.cache_resource
 def load_models():
     with open('../models/tuned_model.pkl', 'rb') as f:
@@ -90,11 +89,9 @@ model, tfidf, le = load_models()
 df         = load_data()
 stop_words = set(stopwords.words('english'))
 
-# ── Confidence threshold ──────────────────────────────────────
-# If model is less than this sure, we reject the prediction
 CONFIDENCE_THRESHOLD = 70.0
 
-# ── Text Cleaning ─────────────────────────────────────────────
+# Text Cleaning 
 def clean_text(text):
     text = str(text).lower()
     text = re.sub(r'&#?\w+;', ' ', text)
@@ -104,7 +101,7 @@ def clean_text(text):
     tokens = [w for w in tokens if w not in stop_words and len(w) > 2]
     return ' '.join(tokens)
 
-# ── Real word check ───────────────────────────────────────────
+#  Real word check
 def is_real_word(word):
     vowels = set('aeiou')
     word   = word.lower()
@@ -122,7 +119,7 @@ def is_real_word(word):
             streak = 0
     return True
 
-# ── Input validation ──────────────────────────────────────────
+#Input validation 
 def validate_input(text):
     words = text.strip().split()
 
@@ -150,7 +147,7 @@ def validate_input(text):
 
     return True, ""
 
-# ── Sidebar ───────────────────────────────────────────────────
+
 with st.sidebar:
     st.markdown("## Drug Recommendation System")
     st.markdown("---")
@@ -182,7 +179,7 @@ with st.sidebar:
     st.markdown("### Confidence Threshold")
     st.markdown(f"Results are only shown when the model is at least **{CONFIDENCE_THRESHOLD:.0f}%** confident. Anything below this is considered too uncertain to recommend.")
 
-# ── Main Title ────────────────────────────────────────────────
+# Main 
 st.markdown("""
     <div class="title-box">
         <h1>Drug Recommendation System</h1>
@@ -190,7 +187,7 @@ st.markdown("""
     </div>
 """, unsafe_allow_html=True)
 
-# ── Top Metrics ───────────────────────────────────────────────
+#  Top Metrics 
 col1, col2, col3, col4 = st.columns(4)
 with col1:
     st.markdown('<div class="metric-card"><h2>13,944</h2><p>Total Reviews</p></div>',
@@ -207,7 +204,7 @@ with col4:
 
 st.markdown("---")
 
-# ── Prediction Section ────────────────────────────────────────
+#  Prediction Section 
 st.markdown("## Patient Symptom Analysis")
 st.markdown("Describe the patient symptoms below for a drug recommendation:")
 
@@ -222,13 +219,13 @@ predict_btn = st.button("Analyse and Recommend", type="primary", use_container_w
 
 if predict_btn:
 
-    # ── Step 1: Validate input ────────────────────────────────
+    #  Validate input 
     is_valid, message = validate_input(user_input)
     if not is_valid:
         st.error(message)
         st.stop()
 
-    # ── Step 2: Clean and predict ─────────────────────────────
+    #  Clean and predict 
     cleaned    = clean_text(user_input)
     vectorized = tfidf.transform([cleaned])
     prediction = model.predict(vectorized)[0]
@@ -236,7 +233,7 @@ if predict_btn:
     condition  = le.inverse_transform([prediction])[0]
     confidence = max(probs) * 100
 
-    # ── Step 3: Confidence check ──────────────────────────────
+    #  Confidence check 
     if confidence < CONFIDENCE_THRESHOLD:
         st.error(
             f"The symptoms described do not clearly match any of the three conditions "
@@ -249,7 +246,7 @@ if predict_btn:
         st.markdown("- For High Blood Pressure: headaches, dizziness, chest pain, shortness of breath")
         st.stop()
 
-    # ── Step 4: Show results ──────────────────────────────────
+    #  Show results 
     st.markdown("---")
     st.markdown("## Results")
     st.markdown(f"Analysis Confidence: **{confidence:.1f}%**")
@@ -303,7 +300,7 @@ if predict_btn:
                 </div>
             """, unsafe_allow_html=True)
 
-    # ── Patient Reviews ───────────────────────────────────────
+    #  Patient Reviews
     st.markdown("---")
     st.markdown("### What Patients Are Saying")
 
@@ -323,7 +320,7 @@ if predict_btn:
             </div>
         """, unsafe_allow_html=True)
 
-# ── Footer ────────────────────────────────────────────────────
+# Footer 
 st.markdown("---")
 st.markdown("""
     <div style="text-align:center; color:#94a3b8; font-size:0.85rem; padding:1rem">
